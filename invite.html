@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Invited 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #e8a0a8;
+    --deep-rose: #c0546a;
+    --red: #b03050;
+    --blush: #f9e4e8;
+    --glass-bg: rgba(255, 240, 243, 0.18);
+    --glass-border: rgba(220, 130, 150, 0.35);
+    --glass-shine: rgba(255, 255, 255, 0.45);
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 20% 20%, #f7c5cf 0%, #e88fa0 30%, #c0546a 65%, #7a1a30 100%);
+    font-family: 'Lato', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    width: 12px;
+    height: 16px;
+    background: radial-gradient(ellipse at 40% 30%, rgba(255,200,210,0.9), rgba(200,80,110,0.5));
+    border-radius: 50% 0 50% 0;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Glass card */
+  .card {
+    position: relative;
+    z-index: 10;
+    width: min(480px, 92vw);
+    padding: 50px 44px 44px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    backdrop-filter: blur(22px) saturate(1.4);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow:
+      0 8px 48px rgba(120, 20, 50, 0.25),
+      inset 0 1px 0 var(--glass-shine),
+      inset 0 -1px 0 rgba(180, 60, 90, 0.15);
+    text-align: center;
+    animation: rise 0.9s cubic-bezier(.22,.68,0,1.2) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Shine overlay */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .rose-icon {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 6px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    font-style: italic;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(160, 30, 60, 0.4);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px auto;
+    width: 70%;
+    opacity: 0.6;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #f5b0c0, transparent);
+  }
+  .divider span { font-size: 0.75rem; color: #fce8ec; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 300; white-space: nowrap; }
+
+  p.invite-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255, 240, 244, 0.92);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 36px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(220,90,120,0.35) 100%);
+    border: 1px solid rgba(255,200,215,0.55);
+    border-radius: 50px;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(150, 30, 60, 0.3), inset 0 1px 0 rgba(255,255,255,0.4);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: linear-gradient(135deg, rgba(255,255,255,0.38) 0%, rgba(200,60,100,0.5) 100%);
+    box-shadow: 0 6px 30px rgba(150, 30, 60, 0.45), inset 0 1px 0 rgba(255,255,255,0.5);
+    transform: translateY(-2px) scale(1.02);
+  }
+  .btn svg { width: 18px; height: 18px; fill: white; }
+
+  .footer-note {
+    margin-top: 26px;
+    font-size: 0.78rem;
+    color: rgba(255,220,228,0.65);
+    letter-spacing: 0.05em;
+  }
+
+  /* Small hearts */
+  .hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .heart {
+    position: absolute;
+    color: rgba(255,180,195,0.35);
+    font-size: 1.2rem;
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(-100vh) rotate(20deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<script>
+  const petalCount = 18;
+  for (let i = 0; i < petalCount; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = (8 + Math.random() * 10) + 'px';
+    p.style.opacity = (0.4 + Math.random() * 0.5);
+    document.body.appendChild(p);
+  }
+</script>
+
+<!-- Floating hearts -->
+<div class="hearts" id="hearts"></div>
+<script>
+  const hc = document.getElementById('hearts');
+  ['❤️','🌹','💕','✨','💗'].forEach((h, i) => {
+    for (let j = 0; j < 3; j++) {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = h;
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.bottom = '-30px';
+      el.style.animationDuration = (12 + Math.random() * 10) + 's';
+      el.style.animationDelay = (Math.random() * 14) + 's';
+      el.style.fontSize = (0.8 + Math.random() * 0.8) + 'rem';
+      hc.appendChild(el);
+    }
+  });
+</script>
+
+<!-- Main card -->
+<div class="card">
+  <span class="rose-icon">🌹</span>
+  <h1>You're Warmly Invited</h1>
+
+  <div class="divider"><span>✦ join us ✦</span></div>
+
+  <p class="invite-text">
+    We'd love to have you with us<br>
+    for a cozy group video chat.<br>
+    Click below to join and connect<br>
+    with everyone in the group 💌
+  </p>
+
+  <a class="btn" href="https://t.me/+nKHfPqMVAoE2YzNl" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 13.771l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.958.788z"/></svg>
+    Join Video Chat
+  </a>
+
+  <p class="footer-note">Tap to open in Telegram · Link is safe &amp; private</p>
+</div>
+
+</body>
+</html>
